@@ -1,0 +1,259 @@
+## Introduction
+
+This document offers a semi-formal specification of the Bonza framework. As the project evolves, the specification may change. In the future, the document can be used as the basis for a Quick Reference or User Guide.
+
+Bonza Framework is designed to simplify writing and maintaining web applications by using a declarative, XML-based, language for defining _applets_ - objects that have visual representation and behavior. 
+
+An applet is attached to elements in the web page using their `class` attribute. Each element has its own _state_ - a value of an arbitrary data type (e.g. an object) that determines the element's content and affects its behavior. The applet describes how the state changes in reaction to external events. 
+
+In addition, an applet can receive messages (input) from other applets or itself and react on them. The reaction to a message can be:
+
+* change of the internal state
+* an action (or actions), such as:  
+* producing output of a specific type
+* requesting an asynchronous I/O operation
+* producing a script to be run by the framework
+
+## The Bonza language
+
+The design of the Bonza language is based on the following principles:
+* declarative paradigm
+* static typing
+* loose coupling
+
+### Data Types
+
+* `<none/>`  
+The data type having no values.  
+
+* `<integer/>`  
+Represents an integer value.  
+
+* `<number/>`  
+Represents a floating-point value.  
+
+* `<string/>`  
+Represents a text string. 
+ 
+* `<time/>`  
+Represents a date/time value (i.e. a point in time). 
+ 
+* `<interval/>`  
+Represents a time interval value. 
+ 
+* `<array>` _data-type_ `</array>`  
+Represents a collection of items of given data type. For example, `<array> <string/> </array>` is collection of strings.  
+
+* _object-type_  
+Objects are described separately.  
+
+* `<func>` _argument-type_ _result-type_ `</func>`  
+
+* `<action/>`  
+
+* `<dynamic/>`  
+Represents a dynamic value, such as one obtained from an external source. Bonza has no means of processing such values, but can convert them into appropriate statically typed values.  
+
+* `<type name="`_name_`" />`  
+A user-defined data type with given name (alias). 
+ 
+* `<like>` _expression_ `</like>`  
+The data type of the expression. Note that the expression does not need to be evaluated, since its type is always known statically.
+
+### Objects
+
+* `<prop name="`_name_`">` _data-type_ `</prop>` or `<prop name="`_name_`" />`  
+A property with given name. If the data type is specified, a value of that type is attached to the property.  
+* `<all>` _members_ `</all>`  
+
+* `<any>` _variants_ `</any>`
+
+### Expressions
+
+* _formula_  
+A formula calculating some value. See the next section for explanation and examples. 
+ 
+* `<text>` _template_ `</text>`  
+Formats a string according to the template. The template may contain fragments in the form `[%`_formula_`%]`; such a fragment will be substituted with the value of the formula, converted to a string if necessary. For example: `<text><strong>Hello, [%name%]!</strong></text>` will return "<strong>Hello, World!</strong>" if the context contains a variable `name` with the value "World". Note that if the text contains XML/HTML tags, it must satisfy the XHTML specification, otherwise the entire Bonza program (an XML file) will not compile.   
+  
+* `<calc>` _expression_ { `<where>` _statement_ `</where>` } `</calc>`  
+A conditional expression. The `<where>` clauses are evaluated before calculating the expression, and any variables they define will be substituted into the expression. Each `<where>` clause can use the variables defined by the following `<where>` clauses. If any of the clauses fails, the whole expression fails. 
+ 
+* `<wrap>` _statement_ `</wrap>`
+
+* `<cast>` _expression_ `<to>` _data-type_ `</to>` `</cast>`
+
+* `<list>` `<item>` _expression_ `</item>` { `<item>` _expression_ `</item>` } `</list>` 
+
+* `<array>` `<count>` _expression_ `</count>` `<item index="`_name_`">` _expression_ `</item>` `</array>`  
+
+* `<eval>` _expression_ `</eval>`  
+Evaluates a Bonza expression represented as a string and returns a `<dynamic/>` value. For example,  
+`<cast>`  
+`<eval>`  
+`<text><calc> a + b <where> <all> <def var="a">11</def> <def var="b">22</def> </all> </where> </calc></text>`  
+`</eval>`  
+`<to> <integer/> </to>`  
+`</cast>`  
+will return 33.
+
+### Formulas
+
+* _number_, integer or floating-point  
+* "_text_"  
+* _name_
+* _formula_`(`_formula_`)`  
+* _formula_`[`_formula_`]`  
+* _formula_`.`_name_  
+* _formula_ _operator_ _formula_  
+* `{` _name_`:` _formula_ { `,` _name_`:` _formula_ } `}`  
+* `[` _formula_ { `,` _formula_ } `]`
+
+### Statements
+
+* `<def var="`_name_`">` _expression_ `</def>`
+* `<unwrap>` _expression_ `</unwrap>`
+* `<is>` _expression_ `</is>`
+* `<all>` _statements_ `</all>`
+* `<any>` _statements_ `</any>`
+* `<not>` _statement_ `</not>`
+
+### Actions
+
+An action in Bonza is a value that requests an asynchronous change in the environment or just some dynamic information from it.
+
+Note that an action is only a value that needs to be passed to the framework to be actually performed; computing an action has no side effects.
+
+* `<redraw/>`  
+forces the page element attached to the current instance to be redrawn
+
+* `<output>` _expression_ `</output>`  
+broadcasts the value of _expression_ to all the listeners of this applet
+
+* `<input>` _expression_ `</input>`  
+simulates input of the value of _expression_ for the current instance of the applet
+
+* `<get>` `<url>` _expression_ `</url>` `<success result="`_name_`">` _expression_ `</success>` `<error msg="`_name_`">` _expression_ `</error>` `</get>`  
+
+* `<run>` `<script>` _expression_ `</script>` `<success result="`_name_`">` _expression_ `</success>` `<error msg="`_name_`">` _expression_ `</error>` `</run>`  
+
+* `<delay>` `<input>` _expression_ `</input>` `<by>` _expression_ `</by>` `</delay>`  
+
+* `<now time="`_name_`">` _expression_ `</now>`  
+
+* `<random number="`_name_`">` _expression_ `</random>` 
+
+* `<save>` `<key>` _expression_ `</key>` `<value>` _expression_ `</value>` `</save>`  
+
+* `<restore>` `<key>` _expression_ `</key>` `<value name="`_name_`">` _expression_ `</value>` `</restore>`  
+
+
+
+
+### Applets
+
+An applet is defined using an XML element with the following structure:
+
+`<applet class="`_name_`">`  
+`<doc>` _entries_ `</doc>`  
+`<state name="`_name_`">` _data-type_ `</state>`  
+`<content>` _expression_ `</content>`  
+`<init id="`_name_`">` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</init>`  
+`<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</respond>`  
+`<events>` { _event-handler_ } `</events>`  
+`</applet>`  
+
+Let's consider each element of the definition separately.
+
+* `<applet class="`_name_`">`  
+Each applet is associated with an individual class name. It is used to address a particular applet within the applet library.
+
+* `<doc>` _entries_ `</doc>`  
+
+* `<output>` _data-type_ `</output>`  
+
+* `<state name="`_name_`">` _data-type_ `</state>`  
+Every instance of the applet has its own state. Its type is determined by the `<state>` element of the applet's definition. The value of the `name` attribute is used in the following elements to refer to the current state of the instance. For example:
+`<state name="state">`
+`<like> { description: "", count: 0 } </like>`
+`</state>`
+
+* `<content>` _expression_ `</content>`  
+This expression determines the HTML content of the page element associated with a particular instance of the applet. For example:  
+`<content>`  
+`<text>`  
+`<strong> Description: </strong>&nbsp;[%state.description%]<br/>`  
+`<strong> Count: </strong>&nbsp;[%state.count%]`  
+`</text>`  
+`</content>`
+
+* `<init id="`_name_`" content="`_name_`">` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</init>`  
+This element determines the initial state of the instance and the actions performed after the initialization. The value of the `id` attribute is the name used to refer to the `id` attribute of the corresponding HTML element. The value of the `content` attribute is the name used to refer to the previous content of the element.
+
+* `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</respond>`  
+
+* `<events>` { _event-handler_ } `</events>`  
+The applet can also react on external events, such as clicking inside the corresponding page element. Event handlers are described in a separate section.
+
+* `<listen>` { _listener_ } `</listen>`  
+Listeners are described separately.
+
+It's easy to see that an applet follows the common MVC architectural pattern, where the `<state>` element represents Model, `<content>` - View, and `<init>`, `<respond>` and `<events>` constitute Controller. The `<output>` and `<listen>` elements implement the Observer design pattern.
+
+### Listeners
+
+Listeners are needed to receive output data from other applets. A listener has the following definition:
+
+`<from applet="`_name_`" data="`_name_`">` _expression_ `</from>`
+
+The `applet` attribute is the name of the applet to receive data from. The `data` attribute is the variable that refers to the data received in the following expression. _expression_ is an expression of the input type of the current applet that converts the output data received from the other applet.
+
+### Events
+
+An event handler is one of the following:
+
+* `<click>` _expression_ `</click>`
+* `<mouseover>` _expression_ `</mouseover>`
+* `<mouseout>` _expression_ `</mouseout>`
+* `<mousedown>` _expression_ `</mousedown>`
+* `<mouseup>` _expression_ `</mouseup>`
+* `<keypress code="`_name_`">` _expression_ `</keypress>`
+* `<keydown code="`_name_`">` _expression_ `</keydown>`
+* `<keyup code="`_name_`">` _expression_ `</keyup>`  
+
+Each _expression_ must be of the input type of the current applet. It returns the value passed to the `<respond>` block when this event occurs to compute the new state and actions.
+
+### Libraries
+
+A library is a self-contained collection of applets. It may also include auxiliary type and data definitions and specifications of applets imported from other libraries.
+
+A library definition has the following structure:
+
+`<library>` { _definition_ } `</library>`
+
+where _definition_ can be:
+
+* `<type name="`_name_`">` _data-type_ `</type>`  
+to define an alias to a complex data type
+
+* `<import library="`_URL_`">` { _applet-spec_ } `</import>`  
+to reuse applets from an external library
+
+* `<common>` _statement_ `</common>`  
+to define variables (e.g. functions) used throughout the library, or
+
+* an applet definition, as above
+
+Each _applet-spec_ is an external applet's specification:
+
+`<applet class="`_new-name_`(`_old-name_`)">` _data-type_  `</applet>`  
+where _new-name_ is the applet class name to use in the current library, _old-name_ is the name used in the imported library and _data-type_ is the input data type of the applet (it must match the type of input of the `<respond>` element).
+
+
+### The Core
+
+Every Bonza expression can refer to a global object called `core`, containing various useful functions and constants, grouped into several smaller objects: `core.math`, `core.time`, `core.string`, `core.format`, etc.
+
+## Applet Instantiation and Use
+
+To load and use an applet library in a web page, one needs to run the script `Bonza().loadLibrary("`_URL_`")`. Once that is done, every page element having the value of the `class` attribute like `"bonza-`_applet-class_`"` is automatically attached to the corresponding applet and an instance is created (with its own state). Since the content of the web page is constantly changing, the association between a particular element and an instance is established by using the `id` attribute; when a new element (i.e. new id) with the applet class is found, a new instance is automatically created and initialized, and when that id is no longer used, the corresponding applet instance is automatically destroyed.
