@@ -221,6 +221,11 @@ An event handler is one of the following:
 * `<keypress>` _expression_ `</keypress>`
 * `<keydown>` _expression_ `</keydown>`
 * `<keyup>` _expression_ `</keyup>`  
+* `<submit>` _expression_ `</submit>`  
+* `<focus>` _expression_ `</focus>`  
+* `<blur>` _expression_ `</blur>`  
+* `<change>` _expression_ `</change>`  
+
 
 Each _expression_ must be of the input type of the current applet. It returns the value passed to the `<respond>` block when this event occurs to compute the new state and actions.
 
@@ -237,7 +242,7 @@ where _definition_ can be:
 * `<typedef name="`_name_`">` _data-type_ `</type>`  
 to define an alias to a complex data type
 
-* `<import library="`_URL_`">` { _applet-spec_ } `</import>`  
+* `<import library="`_URL_`">` { _data-spec_ } { _applet-spec_ } `</import>`  
 to reuse applets from an external library
 
 * `<common>` _statement_ `</common>`  
@@ -245,10 +250,14 @@ to define variables (e.g. functions) used throughout the library, or
 
 * an applet definition, as above
 
+Each _data-spec_ is the specification of a global variable from the external library that is imported into the current library:  
+
+`<var name="`_name_`">` _data-type_ `</var>`
+
 Each _applet-spec_ is an external applet's specification:
 
-`<applet class="`_new-name_`(`_old-name_`)">` _data-type_  `</applet>`  
-where _new-name_ is the applet class name to use in the current library, _old-name_ is the name used in the imported library and _data-type_ is the input data type of the applet (it must match the type of input of the `<respond>` element).
+`<applet name="`_new-name_`(`_old-name_`)">` _data-type_  `</applet>`  
+where _new-name_ is the applet class name to use in the current library, _old-name_ is the name used in the imported library and _data-type_ is the output data type of the applet (it must match the type specified in the `<output>` element of that applet).
 
 
 ### The Core
@@ -257,4 +266,4 @@ Every Bonza expression can refer to a global object called `core`, containing va
 
 ## Applet Instantiation and Use
 
-To load and use an applet library in a web page, one needs to run the script `Bonza().loadLibrary("`_URL_`")`. Once that is done, every page element having the value of the `class` attribute like `"bonza-`_applet-class_`"` is automatically attached to the corresponding applet and an instance is created (with its own state). Since the content of the web page is constantly changing, the association between a particular element and an instance is established by using the `id` attribute; when a new element (i.e. new id) with the applet class is found, a new instance is automatically created and initialized, and when that id is no longer used, the corresponding applet instance is automatically destroyed.
+To load and use an applet library in a web page, one needs to invoke the function `loadBonzaLibrary("`_URL_`")`, where _URL_ is the location of an XML file containing the library definition. Once that is done, every page element having the value of the `class` attribute like `"bonza-`_applet-class_`"` is automatically attached to the corresponding applet and an instance is created (with its own state). Since the content of the web page is constantly changing, the association between a particular element and an instance is established by using the `id` attribute; when a new element (i.e. new id) with the applet class is found, a new instance is automatically created and initialized, and when that id is no longer used, the corresponding applet instance is automatically destroyed.
