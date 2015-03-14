@@ -83,9 +83,9 @@ A conditional expression. The `<where>` clauses are evaluated before calculating
 
 * `<cast>` _expression_ `<to>` _data-type_ `</to>` `</cast>`
 
-* `<list>` `<item>` _expression_ `</item>` { `<item>` _expression_ `</item>` } `</list>` 
+* `<list>` _expression_ { _expression_ } `</list>` 
 
-* `<array>` `<count>` _expression_ `</count>` `<item index="`_name_`">` _expression_ `</item>` `</array>`  
+* `<array>` `<size>` _expression_ `</size>` `<item index="`_name_`">` _expression_ `</item>` `</array>`  
 
 * `<eval>` _expression_ `</eval>`  
 Evaluates a Bonza expression represented as a string and returns a `<dynamic/>` value. For example,  
@@ -160,7 +160,8 @@ An applet is defined using an XML element with the following structure:
 `<content>` _expression_ `</content>`  
 `<init id="`_name_`">` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</init>`  
 `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</respond>`  
-`<events>` { _event-handler_ } `</events>`  
+`<accept>` { _listener_ } `</accept>`   
+`<events data="`_name_`">` { _event-handler_ } `</events>`  
 `</applet>`  
 
 Let's consider each element of the definition separately.
@@ -192,13 +193,13 @@ This element determines the initial state of the instance and the actions perfor
 
 * `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</respond>`  
 
-* `<events>` { _event-handler_ } `</events>`  
+* `<events data="`_name_`">` { _event-handler_ } `</events>`  
 The applet can also react on external events, such as clicking inside the corresponding page element. Event handlers are described in a separate section.
 
-* `<listen>` { _listener_ } `</listen>`  
+* `<accept>` { _listener_ } `</accept>`  
 Listeners are described separately.
 
-It's easy to see that an applet follows the common MVC architectural pattern, where the `<state>` element represents Model, `<content>` - View, and `<init>`, `<respond>` and `<events>` constitute Controller. The `<output>` and `<listen>` elements implement the Observer design pattern.
+It's easy to see that an applet follows the common MVC architectural pattern, where the `<state>` element represents Model, `<content>` - View, and `<init>`, `<respond>` and `<events>` constitute Controller. The `<output>` and `<accept>` elements implement the Observer design pattern.
 
 ### Listeners
 
@@ -217,9 +218,9 @@ An event handler is one of the following:
 * `<mouseout>` _expression_ `</mouseout>`
 * `<mousedown>` _expression_ `</mousedown>`
 * `<mouseup>` _expression_ `</mouseup>`
-* `<keypress code="`_name_`">` _expression_ `</keypress>`
-* `<keydown code="`_name_`">` _expression_ `</keydown>`
-* `<keyup code="`_name_`">` _expression_ `</keyup>`  
+* `<keypress>` _expression_ `</keypress>`
+* `<keydown>` _expression_ `</keydown>`
+* `<keyup>` _expression_ `</keyup>`  
 
 Each _expression_ must be of the input type of the current applet. It returns the value passed to the `<respond>` block when this event occurs to compute the new state and actions.
 
@@ -233,7 +234,7 @@ A library definition has the following structure:
 
 where _definition_ can be:
 
-* `<type name="`_name_`">` _data-type_ `</type>`  
+* `<typedef name="`_name_`">` _data-type_ `</type>`  
 to define an alias to a complex data type
 
 * `<import library="`_URL_`">` { _applet-spec_ } `</import>`  
