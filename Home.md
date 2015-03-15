@@ -158,8 +158,8 @@ An applet is defined using an XML element with the following structure:
 `<doc>` _entries_ `</doc>`  
 `<state name="`_name_`">` _data-type_ `</state>`  
 `<content>` _expression_ `</content>`  
-`<init id="`_name_`">` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</init>`  
-`<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</respond>`  
+`<init id="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
+`<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</respond>`  
 `<accept>` { _listener_ } `</accept>`   
 `<events data="`_name_`">` { _event-handler_ } `</events>`  
 `</applet>`  
@@ -188,13 +188,13 @@ This expression determines the HTML content of the page element associated with 
 `</text>`  
 `</content>`
 
-* `<init id="`_name_`" content="`_name_`">` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</init>`  
+* `<init id="`_name_`" content="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
 This element determines the initial state of the instance and the actions performed after the initialization. The value of the `id` attribute is the name used to refer to the `id` attribute of the corresponding HTML element. The value of the `content` attribute is the name used to refer to the previous content of the element.
 
-* `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` _expression_ `</actions>` `</respond>`  
+* `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</respond>`  
 
 * `<events data="`_name_`">` { _event-handler_ } `</events>`  
-The applet can also react on external events, such as clicking inside the corresponding page element. Event handlers are described in a separate section.
+An applet can also react to external events, such as clicking inside the corresponding page element. Event handlers are described in a separate section.
 
 * `<accept>` { _listener_ } `</accept>`  
 Listeners are described separately.
@@ -211,9 +211,15 @@ The `applet` attribute is the name of the applet to receive data from. The `data
 
 ### Events
 
+Each event handler in the `events` section reacts to a certain event by computing a value that is passed to the `respond` section to compute the new state and actions. This value must be obviously of the input type specified in the `respond` section.
+
+The data type of the value of the variable specified in the `<events data="`_name_`">` section header (called thereafter _data parameter_) depends on the actual event type.
+
 An event handler is one of the following:
 
-* `<click>` _expression_ `</click>`
+* `<click>` _expression_ `</click>`  
+Invoked when the user clicks inside the page element associated with an instance of the current applet. The data parameter is `<none/>`.
+
 * `<mouseover>` _expression_ `</mouseover>`
 * `<mouseout>` _expression_ `</mouseout>`
 * `<mousedown>` _expression_ `</mousedown>`
@@ -226,8 +232,6 @@ An event handler is one of the following:
 * `<blur>` _expression_ `</blur>`  
 * `<change>` _expression_ `</change>`  
 
-
-Each _expression_ must be of the input type of the current applet. It returns the value passed to the `<respond>` block when this event occurs to compute the new state and actions.
 
 ### Libraries
 
@@ -257,7 +261,7 @@ Each _data-spec_ is the specification of a global variable from the external lib
 Each _applet-spec_ is an external applet's specification:
 
 `<applet name="`_new-name_`(`_old-name_`)">` _data-type_  `</applet>`  
-where _new-name_ is the applet class name to use in the current library, _old-name_ is the name used in the imported library and _data-type_ is the output data type of the applet (it must match the type specified in the `<output>` element of that applet).
+where _new-name_ is the applet class name to use in the current library, _old-name_ is the name used in the imported library and _data-type_ is the output data type of the applet (it must match the type specified in the `<output>` element of that applet). It can be omitted if the data type is `<none/>` or the `<output>` section is omitted in the external applet's definition.
 
 
 ### The Core
