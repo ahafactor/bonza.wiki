@@ -44,6 +44,9 @@ Represents a time interval value.
 * `<array>` _data-type_ `</array>`  
 Represents a collection of items of given data type. For example, `<array> <string/> </array>` is collection of strings.  
 
+* `<dictionary>` _data-type_ `</dictionary>`  
+Represents an associative array (dictionary) of items of given data type.   
+
 * _object-type_  
 Objects are described separately.  
 
@@ -87,6 +90,22 @@ A conditional expression. The `<where>` clauses are evaluated before calculating
 
 * `<array>` `<size>` _expression_ `</size>` `<item index="`_name_`">` _expression_ `</item>` `</array>`  
 
+* `<join>` _expression_ { _expression_ } `</join>`  
+
+* `<entries>` _entry_ { _entry_ } `</entries>`  
+where each _entry_ is:  
+`<entry>` _expression_ `<value>` _expression_ `</value>`  
+Returns a dictionary consisting of given entries. For each entry, the string expression after `<entry>` is the key and the second expression is the associated value. All the values must be of the same data type. For example:  
+`<entries>`  
+`<entry> "ab" <value> "the muscles of the abdomen" </value> </entry>`  
+`<entry> "aba" <value> "a fabric woven from goat hair and camel hair" </value> </entry>`  
+`<entry> "abab" <value> "a Turkish sailor who plies in coasting craft" </value> </entry>`  
+.  .  .  
+`</entries>`
+
+* `<merge>` _expression_ { _expression_ } `</merge>`  
+Merges given directories (must be of the same type) into one directory.
+
 * `<eval>` _expression_ `</eval>`  
 Evaluates a Bonza expression represented as a string and returns a `<dynamic/>` value. For example,  
 `<cast>`  
@@ -104,10 +123,11 @@ will return 33.
 * _name_
 * _formula_`(`_formula_`)`  
 * _formula_`[`_formula_`]`  
+* _formula_`@`_formula_  
 * _formula_`.`_name_  
 * _formula_ _operator_ _formula_  
+* _formula_ _relation_ _formula_
 * `{` _name_`:` _formula_ { `,` _name_`:` _formula_ } `}`  
-* `[` _formula_ { `,` _formula_ } `]`
 
 ### Statements
 
