@@ -94,7 +94,7 @@ A conditional expression. The `<where>` clauses are evaluated before calculating
 
 * `<entries>` _entry_ { _entry_ } `</entries>`  
 where each _entry_ is:  
-`<entry>` _expression_ `<value>` _expression_ `</value>`  
+`<entry>` _expression_ `<value>` _expression_ `</value>` `</entry>`   
 Returns a dictionary consisting of given entries. For each entry, the string expression after `<entry>` is the key and the second expression is the associated value. All the values must be of the same data type. For example:  
 `<entries>`  
 `<entry> "ab" <value> "the muscles of the abdomen" </value> </entry>`  
