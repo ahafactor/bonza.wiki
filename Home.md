@@ -92,6 +92,22 @@ A conditional expression. The `<where>` clauses are evaluated before calculating
 
 * `<join>` _expression_ { _expression_ } `</join>`  
 
+* `<find>` `<in>` _expression_ `</in>` `<item name="`_name_`">` _statement_ `</item>` `</find>`  
+Returns the first item in the array given by the expression that makes the statement succeed when substituted for the variable with given name. For example:  
+`<find> <in> A </in> <item name="x"> <is>x 'lt' 0</is> </item> </find>`  
+finds the first negative item in array A.
+
+* `<select>` `<in>` _expression_ `</in>` `<item name="`_name_`">` _statement_ `</item>` `</select>`  
+Similar to `<find>`, but returns an array consisting of all the items that make the statement succeed.
+
+* `<count>` `<in>` _expression_ `</in>` `<item name="`_name_`">` _statement_ `</item>` `</count>`  
+Similar to `<select>`, but returns the number of items that make the statement succeed.
+
+* `<sort>` `<in>` _expression_ `</in>` `<order by="`_name_,_name_`">` _expression_ `</order>` `</sort>`  
+Sorts items in the array given by the first expression and returns the sorted array. The second expression determines how items are sorted and must return a numeric value, similarly to JavaScript's `sort` method for arrays. For example,  
+`<sort> <in> A </in> <order by="x,y"> x - y </order> </sort>`  
+will sort items in a numeric array A by their values.
+
 * `<entries>` _entry_ { _entry_ } `</entries>`  
 where each _entry_ is:  
 `<entry>` _expression_ `<value>` _expression_ `</value>` `</entry>`   
@@ -103,8 +119,14 @@ Returns a dictionary consisting of given entries. For each entry, the string exp
 .  .  .  
 `</entries>`
 
+* `<dictionary>` `<size>` _expression_ `</size>` `<entry index="`_name_`">` _expression_ `<value>` _expression_ `</value>` `</entry>` `</dictionary>`  
+Creates a new dictionary of given size and fills it with entries.
+
 * `<merge>` _expression_ { _expression_ } `</merge>`  
-Merges given directories (must be of the same type) into one directory.
+Merges given dictionaries (must be of the same type) into one dictionary.
+
+* `<keys>` _expression_ `</keys>`  
+Returns all the different keys in a dictionary as an array.
 
 * `<eval>` _expression_ `</eval>`  
 Evaluates a Bonza expression represented as a string and returns a `<dynamic/>` value. For example,  
