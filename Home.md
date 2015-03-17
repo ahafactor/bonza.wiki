@@ -93,12 +93,12 @@ A conditional expression. The `<where>` clauses are evaluated before calculating
 * `<join>` _expression_ { _expression_ } `</join>`  
 
 * `<find>` `<in>` _expression_ `</in>` `<item name="`_name_`">` _statement_ `</item>` `</find>`  
-Returns the first item in the array given by the expression that makes the statement succeed when substituted for the variable with given name. For example:  
+Returns the first item in the array given by the expression that makes the statement succeed when substituted for the variable with given name, or fails if such item is not found. For example:  
 `<find> <in> A </in> <item name="x"> <is>x 'lt' 0</is> </item> </find>`  
-finds the first negative item in array A.
+finds the first negative item in array A or fails if all the items are non-negative.
 
 * `<select>` `<in>` _expression_ `</in>` `<item name="`_name_`">` _statement_ `</item>` `</select>`  
-Similar to `<find>`, but returns an array consisting of all the items that make the statement succeed.
+Similar to `<find>`, but returns an array (possibly, empty) consisting of all the items that make the statement succeed.
 
 * `<count>` `<in>` _expression_ `</in>` `<item name="`_name_`">` _statement_ `</item>` `</count>`  
 Similar to `<select>`, but returns the number of items that make the statement succeed.
