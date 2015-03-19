@@ -196,10 +196,10 @@ simulates input of the value of _expression_ for the current instance of the app
 
 An applet is defined using an XML element with the following structure:
 
-`<applet name="`_name_`">`  
+`<applet name="`_name_`" idfunc="`_name_`">`  
 `<state name="`_name_`">` _data-type_ `</state>`  
 `<content>` _expression_ `</content>`  
-`<init id="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
+`<init content="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
 `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</respond>`  
 `<accept>` { _listener_ } `</accept>`   
 `<events data="`_name_`">` { _event-handler_ } `</events>`  
@@ -207,8 +207,10 @@ An applet is defined using an XML element with the following structure:
 
 Let's consider each element of the definition separately.
 
-* `<applet name="`_name_`">`  
-Each applet is associated with an individual class name. It is used to address a particular applet within the applet library.
+`<applet name="`_name_`" idfunc="`_name_`">`  
+Each applet is associated with an individual name. It is used to address a particular applet within the applet library (for example, in the `accept` section of another applet).
+
+The `idfunc` attribute specifies the name for a helper function with a string argument that returns a unique id for a child element of the element associated with an instance of this applet. This function can be used, for example, in the `content` section to assign the `id` attribute to the elements created by this applet. If this attribute is omitted, the default value is `id`.
 
 * `<output>` _data-type_ `</output>`  
 
@@ -224,11 +226,12 @@ This expression determines the HTML content of the page element associated with 
 `<text>`  
 `<strong> Description: </strong>&nbsp;[%state.description%]<br/>`  
 `<strong> Count: </strong>&nbsp;[%state.count%]`  
+`<button id="[%id("edit")%]" class="[%class("action")%]">Edit</button>`   
 `</text>`  
 `</content>`
 
-* `<init id="`_name_`" content="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
-This element determines the initial state of the instance and the actions performed after the initialization. The value of the `id` attribute is the name used to refer to the `id` attribute of the corresponding HTML element. The value of the `content` attribute is the name used to refer to the previous content of the element.
+* `<init content="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
+This element determines the initial state of the instance and the actions performed after the initialization. The value of the `content` attribute is the name used to refer to the previous content of the page element.
 
 * `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</respond>`  
 
@@ -278,7 +281,7 @@ A library is a self-contained collection of applets. It may also include auxilia
 
 A library definition has the following structure:
 
-`<library>` { _definition_ } `</library>`
+`<library classfunc="`_name_`" trace="``none` | `all` | { `actions` | `expr` | `stmt` } `">` { _definition_ } `</library>`
 
 where _definition_ can be:
 
