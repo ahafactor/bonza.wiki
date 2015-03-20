@@ -226,7 +226,7 @@ This expression determines the HTML content of the page element associated with 
 `<text>`  
 `<strong> Description: </strong>&nbsp;[%state.description%]<br/>`  
 `<strong> Count: </strong>&nbsp;[%state.count%]`  
-`<button id="[%id("edit")%]" class="[%class("action")%]">Edit</button>`   
+`<button id="[%id('edit')%]" class="[%class("action")%]">Edit</button>`   
 `</text>`  
 `</content>`
 
