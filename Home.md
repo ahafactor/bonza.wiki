@@ -199,15 +199,15 @@ An applet is defined using an XML element with the following structure:
 `<applet name="`_name_`" idfunc="`_name_`">`  
 `<state name="`_name_`">` _data-type_ `</state>`  
 `<content>` _expression_ `</content>`  
-`<init content="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
+`<init arg="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
 `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</respond>`  
-`<accept>` { _listener_ } `</accept>`   
+`<accept sender="`_name_`" data="`_name_`">` { _listener_ } `</accept>`   
 `<events data="`_name_`">` { _event-handler_ } `</events>`  
 `</applet>`  
 
 Let's consider each element of the definition separately.
 
-`<applet name="`_name_`" idfunc="`_name_`">`  
+* `<applet name="`_name_`" idfunc="`_name_`">`  
 Each applet is associated with an individual name. It is used to address a particular applet within the applet library (for example, in the `accept` section of another applet).
 
 The `idfunc` attribute specifies the name for a helper function with a string argument that returns a unique id for a child element of the element associated with an instance of this applet. This function can be used, for example, in the `content` section to assign the `id` attribute to the elements created by this applet. If this attribute is omitted, the default value is `id`.
@@ -230,22 +230,26 @@ This expression determines the HTML content of the page element associated with 
 `</text>`  
 `</content>`
 
-* `<init content="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
-This element determines the initial state of the instance and the actions performed after the initialization. The value of the `content` attribute is the name used to refer to the previous content of the page element.
+* `<init arg="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
+This element determines the initial state of an instance and the actions performed after the initialization. 
+
+When defining a page element attached to an instance of the applet, it is possible to pass additional string data (using the custom attribute _data-arg_). The value of the `arg` attribute of the `init` section is the variable used to refer to the value of the _data-arg_ attribute. If the _data-arg_ attribute wasn't supplied, the value of this variable is an empty string.
 
 * `<respond>` `<input name="`_name_`">` _data-type_ `</input>` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</respond>`  
 
 * `<events data="`_name_`">` { _event-handler_ } `</events>`  
 An applet can also react to external events, such as clicking inside the corresponding page element. Event handlers are described in a separate section.
 
-* `<accept>` { _listener_ } `</accept>`  
+* `<accept sender="`_name_`" data="`_name_`">` { _listener_ } `</accept>`  
 Listeners are described separately.
 
 It's easy to see that an applet follows the common MVC architectural pattern, where the `<state>` element represents Model, `<content>` - View, and `<init>`, `<respond>` and `<events>` constitute Controller. The `<output>` and `<accept>` elements implement the Observer design pattern.
 
 ### Listeners
 
-Listeners are needed to receive output data from other applets. A listener has the following definition:
+Listeners are needed to receive output data from other applets. 
+
+A listener has the following definition:
 
 `<from applet="`_name_`" data="`_name_`">` _expression_ `</from>`
 
