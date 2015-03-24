@@ -197,7 +197,7 @@ simulates input of the value of _expression_ for the current instance of the app
 
 An applet is defined using an XML element with the following structure:
 
-`<applet name="`_name_`" idfunc="`_name_`">`  
+`<applet name="`_name_`" id="`_name_`">`  
 `<state name="`_name_`">` _data-type_ `</state>`  
 `<content>` _expression_ `</content>`  
 `<init arg="`_name_`">` `<state>` _expression_ `</state>` `<actions>` { _expression_ } `</actions>` `</init>`  
@@ -208,10 +208,10 @@ An applet is defined using an XML element with the following structure:
 
 Let's consider each element of the definition separately.
 
-* `<applet name="`_name_`" idfunc="`_name_`">`  
+* `<applet name="`_name_`" id="`_name_`">`  
 Each applet is associated with an individual name. It is used to address a particular applet within the applet library (for example, in the `accept` section of another applet).
 
-The `idfunc` attribute specifies the name for a helper function with a string argument that returns a unique id for a child element of the element associated with an instance of this applet. This function can be used, for example, in the `content` section to assign the `id` attribute to the elements created by this applet. If this attribute is omitted, the default value is `id`.
+The `id` attribute specifies the name for a variable that contains the `id` attribute of the element associated with an instance of this applet. This variable can be used, for example, in the `content` section to assign the `id` attribute to the elements created by this applet.
 
 * `<output>` _data-type_ `</output>`  
 
