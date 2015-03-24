@@ -145,6 +145,7 @@ will return 33.
 * _name_
 * _formula_`(`_formula_`)`  
 * _formula_`[`_formula_`]`  
+* _formula_`#`  
 * _formula_`@`_formula_  
 * _formula_`.`_name_  
 * _formula_ _operator_ _formula_  
