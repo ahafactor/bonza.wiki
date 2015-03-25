@@ -1,8 +1,8 @@
 ## Introduction
 
-This document offers a semi-formal specification of the Bonza framework. As the project evolves, the specification may change. In the future, the document can be used as the basis for a Quick Reference or User Guide.
+This document offers a semi-formal specification of the Fabsite framework. As the project evolves, the specification may change. In the future, the document can be used as the basis for a Quick Reference or User Guide.
 
-Bonza Framework is designed to simplify writing and maintaining web applications by using a declarative, XML-based, language for defining _applets_ - objects that have visual representation and behavior. 
+Fabsite Framework is designed to simplify writing and maintaining web applications by using a declarative, XML-based, language for defining _applets_ - objects that have visual representation and behavior. 
 
 An applet is attached to elements in the web page using their `class` attribute. Each element has its own _state_ - a value of an arbitrary data type (e.g. an object) that determines the element's content and affects its behavior. The applet describes how the state changes in reaction to external events. 
 
@@ -14,9 +14,9 @@ In addition, an applet can receive messages (input) from other applets or itself
 * requesting an asynchronous I/O operation
 * producing a script to be run by the framework
 
-## The Bonza language
+## The Fabsite language
 
-The design of the Bonza language is based on the following principles:
+The design of the Fabsite language is based on the following principles:
 * declarative paradigm
 * static typing
 * loose coupling
@@ -55,7 +55,7 @@ Objects are described separately.
 * `<action/>`  
 
 * `<dynamic/>`  
-Represents a dynamic value, such as one obtained from an external source. Bonza has no means of processing such values, but can convert them into appropriate statically typed values.  
+Represents a dynamic value, such as one obtained from an external source. Fabsite has no means of processing such values, but can convert them into appropriate statically typed values.  
 
 * `<type name="`_name_`" />`  
 A user-defined data type with given name (alias). 
@@ -77,7 +77,7 @@ A property with given name. If the data type is specified, a value of that type 
 A formula calculating some value. See the next section for explanation and examples. 
  
 * `<text>` _template_ `</text>`  
-Formats a string according to the template. The template may contain fragments in the form `[%`_formula_`%]`; such a fragment will be substituted with the value of the formula, converted to a string if necessary. For example: `<text><strong>Hello, [%name%]!</strong></text>` will return "<strong>Hello, World!</strong>" if the context contains a variable `name` with the value "World". Note that if the text contains XML/HTML tags, it must satisfy the XHTML specification, otherwise the entire Bonza program (an XML file) will not compile.   
+Formats a string according to the template. The template may contain fragments in the form `[%`_formula_`%]`; such a fragment will be substituted with the value of the formula, converted to a string if necessary. For example: `<text><strong>Hello, [%name%]!</strong></text>` will return "<strong>Hello, World!</strong>" if the context contains a variable `name` with the value "World". Note that if the text contains XML/HTML tags, it must satisfy the XHTML specification, otherwise the entire Fabsite program (an XML file) will not compile.   
   
 * `<calc>` _expression_ { `<where>` _statement_ `</where>` } `</calc>`  
 A conditional expression. The `<where>` clauses are evaluated before calculating the expression, and any variables they define will be substituted into the expression. Each `<where>` clause can use the variables defined by the following `<where>` clauses. If any of the clauses fails, the whole expression fails. 
@@ -129,7 +129,7 @@ Merges given dictionaries (must be of the same type) into one dictionary.
 Returns all the different keys in a dictionary as an array.
 
 * `<eval>` _expression_ `</eval>`  
-Evaluates a Bonza expression represented as a string and returns a `<dynamic/>` value. For example,  
+Evaluates a Fabsite expression represented as a string and returns a `<dynamic/>` value. For example,  
 `<cast>`  
 `<eval>`  
 `<text><calc> a + b <where> <all> <def var="a">11</def> <def var="b">22</def> </all> </where> </calc></text>`  
@@ -163,7 +163,7 @@ will return 33.
 
 ### Actions
 
-An action in Bonza is a value that requests an asynchronous change in the environment or just some dynamic information from it.
+An action in Fabsite is a value that requests an asynchronous change in the environment or just some dynamic information from it.
 
 Note that an action is only a value that needs to be passed to the framework to be actually performed; computing an action has no side effects.
 
@@ -314,8 +314,8 @@ where _new-name_ is the applet name to use in the current library, _old-name_ is
 
 ### The Core
 
-Every Bonza expression can refer to a global object called `core`, containing various useful functions and constants, grouped into several smaller objects: `core.math`, `core.time`, `core.string`, `core.format`, etc.
+Every Fabsite expression can refer to a global object called `core`, containing various useful functions and constants, grouped into several smaller objects: `core.math`, `core.time`, `core.string`, `core.format`, etc.
 
 ## Applet Instantiation and Use
 
-To load and use an applet library in a web page, one needs to invoke the function `loadBonzaLibrary("`_URL_`")`, where _URL_ is the location of an XML file containing the library definition. Once that is done, every page element having the value of the `class` attribute like `"bonza-`_applet-class_`"` is automatically attached to the corresponding applet and an instance is created (with its own state). Since the content of the web page is constantly changing, the association between a particular element and an instance is established by using the `id` attribute; when a new element (i.e. new id) with the applet class is found, a new instance is automatically created and initialized, and when that id is no longer used, the corresponding applet instance is automatically destroyed.
+To load and use an applet library in a web page, one needs to invoke the function `loadFabsiteLibrary("`_URL_`")`, where _URL_ is the location of an XML file containing the library definition. Once that is done, every page element having the value of the `class` attribute like `"fabsite-`_applet-class_`"` is automatically attached to the corresponding applet and an instance is created (with its own state). Since the content of the web page is constantly changing, the association between a particular element and an instance is established by using the `id` attribute; when a new element (i.e. new id) with an applet class is found, a new instance is automatically created and initialized, and when that id is no longer used, the corresponding applet instance is automatically destroyed.
