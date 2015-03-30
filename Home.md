@@ -286,11 +286,11 @@ A library is a self-contained collection of applets. It may also include auxilia
 
 A library definition has the following structure:
 
-`<library classfunc="`_name_`" trace="``none` | `all` | { `actions` | `expr` | `stmt` } `">` { _definition_ } `</library>`
+`<library>` { _definition_ } `</library>`
 
-where _definition_ can be:
+where each _definition_ can be:
 
-* `<typedef name="`_name_`">` _data-type_ `</type>`  
+* `<typedef name="`_name_`">` _data-type_ `</typedef>`  
 to define an alias to a complex data type
 
 * `<import library="`_URL_`">` { _data-spec_ } { _applet-spec_ } `</import>`  
@@ -303,13 +303,13 @@ to define variables (e.g. functions) used throughout the library, or
 
 Each _data-spec_ is the specification of a global variable from the external library that is imported into the current library:  
 
-`<var name="`_new-name_`(`_old-name_`)">` _data-type_ `</var>`  
-where _new-name_ is the variable name to use in the current library, _old-name_ is the name used in the imported library and _data-type_ is the data type of the variable (it must match the type specified in the `<common>` section of the imported library). 
+`<var name="`_name_ [ `/`_new-name_ ] `">` _data-type_ `</var>`  
+where _name_ is the variable name used in the imported library, _new-name_ is the name to use in the current library (by default, same as _name_) and _data-type_ is the data type of the variable (it must match the type specified in the `<common>` section of the imported library). 
 
 Each _applet-spec_ is an external applet's specification:
 
-`<applet name="`_new-name_`(`_old-name_`)">` _data-type_  `</applet>`  
-where _new-name_ is the applet name to use in the current library, _old-name_ is the name used in the imported library and _data-type_ is the output data type of the applet (it must match the type specified in the `<output>` element of that applet). It can be omitted if the data type is `<none/>` or the `<output>` section is omitted in the external applet's definition.
+`<applet name="`_name_ [ `/`_new-name_ ] `">` _data-type_  `</applet>`  
+where _name_ is the applet name used in the imported library, _new-name_ is the name to use in the current library (by default, same as _name_) and _data-type_ is the output data type of the applet (it must match the type specified in the `<output>` element of that applet). It can be omitted if the data type is `<none/>` or the `<output>` section is omitted in the external applet's definition.
 
 
 ### The Core
